@@ -4,6 +4,8 @@ GO
 
 USE ProjetoBD2026;
 
+------------------------------------------------------------------------------------
+
 ---------Schemas---------
 IF SCHEMA_ID('sgd') IS NULL
 BEGIN
@@ -19,6 +21,8 @@ IF SCHEMA_ID('processo') IS NULL
 BEGIN
     EXEC('CREATE SCHEMA [processo];');
 END;
+
+------------------------------------------------------------------------------------
 
 ---------Tabelas associadas ao SGD---------
 GO
@@ -155,7 +159,11 @@ BEGIN CATCH
     PRINT 'Erro - Tabelas associadas a operações não criadas.'
 END CATCH
 
+------------------------------------------------------------------------------------
+
 ---------Tabelas associadas a processos---------
+
+GO
 BEGIN TRY
   BEGIN TRANSACTION
 
@@ -247,6 +255,8 @@ BEGIN CATCH
     PRINT 'Erro - Tabelas associadas a processos não criadas.'
 END CATCH
 
+------------------------------------------------------------------------------------
+
 ---------Inserção de Tipos de Documentos no SGD---------
 
 GO
@@ -271,6 +281,8 @@ BEGIN CATCH
     PRINT 'Erro ao inserir Tipos de Documentos'
 END CATCH
 
+------------------------------------------------------------------------------------
+
 ---------Inserção de Estados de Documentos no SGD---------
 
 GO
@@ -292,6 +304,8 @@ BEGIN CATCH
     ROLLBACK TRANSACTION
     PRINT 'Erro ao inserir Estados de Documentos'
 END CATCH
+
+------------------------------------------------------------------------------------
 
 ---------Inserção de Unidades Orgânicas no SGD---------
 
@@ -316,6 +330,8 @@ BEGIN CATCH
     ROLLBACK TRANSACTION
     PRINT 'Erro ao inserir Unidade Orgãnica'
 END CATCH
+
+------------------------------------------------------------------------------------
 
 ---------Inserção de Intervenientes no SGD---------
 
@@ -346,6 +362,8 @@ BEGIN CATCH
     PRINT 'Erro ao inserir intervenientes'
 END CATCH
 
+------------------------------------------------------------------------------------
+
 ---------Inserção de Campos conforme o tipo de Documento no SGD---------
 
 GO
@@ -371,3 +389,5 @@ BEGIN CATCH
     ROLLBACK TRANSACTION
     PRINT 'Erro ao inserir campos associados a um tipo de documento'
 END CATCH
+
+------------------------------------------------------------------------------------
