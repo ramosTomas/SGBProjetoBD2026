@@ -268,5 +268,80 @@ END TRY
 BEGIN CATCH
   IF @@TRANCOUNT > 0
     ROLLBACK TRANSACTION
-    PRINT 'Alguma coisa'
+    PRINT 'Erro ao inserir Tipos de Documentos'
+END CATCH
+
+---------Inserção de Estados de Documentos no SGD---------
+
+GO
+BEGIN TRY
+  BEGIN TRANSACTION
+    INSERT INTO sgd.estado
+    VALUES (1, 'Rascunho'),
+           (2, 'Revisão'),
+           (3, 'Bloqueado'),
+           (4, 'Pendente de Aprovação'),
+           (5, 'Aprovado'),
+           (6, 'Substituído'),
+           (7, 'Arquivado'),
+           (8, 'Eliminado')
+  COMMIT TRANSACTION
+END TRY
+BEGIN CATCH
+  IF @@TRANCOUNT > 0
+    ROLLBACK TRANSACTION
+    PRINT 'Erro ao inserir Estados de Documentos'
+END CATCH
+
+---------Inserção de Unidades Orgânicas no SGD---------
+
+GO
+BEGIN TRY
+  BEGIN TRANSACTION
+    INSERT INTO sgd.unidadeOrganica
+    VALUES (1, 'Tesouraria'),
+           (2, 'Contabilidade'),
+           (3, 'Recursos Humanos'),
+           (4, 'Administração'),
+           (5, 'Relações Públicas'),
+           (6, 'Gabinete Jurídico'),
+           (7, 'Aprovisionamento e Compras'),
+           (8, 'Património e Inventário'),
+           (9, 'Auditoria Interna'),
+           (10, 'Expediente Geral')
+  COMMIT TRANSACTION
+END TRY
+BEGIN CATCH
+  IF @@TRANCOUNT > 0
+    ROLLBACK TRANSACTION
+    PRINT 'Erro ao inserir Unidade Orgãnica'
+END CATCH
+
+---------Inserção de Intervenientes no SGD---------
+
+GO
+BEGIN TRY
+  BEGIN TRANSACTION
+    INSERT INTO sgd.interveniente
+    VALUES (1, NULL, 'Michael Scott', 'Diretor Geral'),
+           (2, 1, 'Pam Beesly', 'Técnica de Administração'),
+           (3, 1, 'Erin Hannon', 'Secretária'),
+           (4, 1, 'Andy Bernard', 'Técnico de Relações Públicas'),
+           (5, 1, 'Dwight Schrute', 'Auditor Interno'),
+           (6, 1, 'Jim Halpert', 'Técnico de Património'),
+           (7, 1, 'Stanley Hudson', 'Técnico de Tesouraria'),
+           (8, 1, 'Phyllis Vance', 'Técnica de Inventário'),
+           (9, 1, 'Angela Martin', 'Chefe de Contabilidade'),
+           (10, 9, 'Kevin Malone', 'Contabilista'),
+           (11, 9, 'Oscar Martinez', 'Contabilista'),
+           (12, 1, 'Toby Flenderson', 'Técnico de Recursos Humanos'),
+           (13, 1, 'Kelly Kapoor', 'Assistente de Expediente Geral'),
+           (14, 1, 'Ryan Howard', 'Técnico Jurídico'),
+           (15, 1, 'Meredith Palmer', 'Técnica de Aprovisionamento')
+  COMMIT TRANSACTION
+END TRY
+BEGIN CATCH
+  IF @@TRANCOUNT > 0
+    ROLLBACK TRANSACTION
+    PRINT 'Erro ao inserir intervenientes'
 END CATCH
