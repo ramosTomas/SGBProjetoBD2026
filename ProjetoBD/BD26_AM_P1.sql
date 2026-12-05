@@ -1,9 +1,9 @@
-/*
+
 CREATE DATABASE ProjetoBD2026;
 GO
-*/
 
 USE ProjetoBD2026;
+
 ---------Schemas---------
 IF SCHEMA_ID('sgd') IS NULL
 BEGIN
@@ -21,25 +21,40 @@ BEGIN
 END;
 
 ---------Tabelas associadas ao SGD---------
+GO
 BEGIN TRY
   BEGIN TRANSACTION
 
     CREATE TABLE sgd.tipificacao (
       idTipificacao INT,
-      nomeTificacao VARCHAR(100) NOT NULL,
+      nomeTificacao VARCHAR(100) NOT NULL UNIQUE,
       
       CONSTRAINT PK_Tipificacao PRIMARY KEY(idTipificacao)
+    );
+
+    CREATE TABLE sgd.estado (
+      idEstado INT,
+      nomeEstado VARCHAR(100) NOT NULL UNIQUE,
+
+      CONSTRAINT PK_Estado PRIMARY KEY(idEstado)
     );
 
     CREATE TABLE sgd.documento (
       idDocumento INT,
       idTipificacao INT NULL,
-      nomeDocumento VARCHAR(100) NOT NULL,
-      estado VARCHAR(100) NOT NULL,
+      idEstado INT NOT NULL,
+      nomeDocumento VARCHAR(100) NOT NULL UNIQUE,
+      descricao VARCHAR(100) NOT NULL,
+      dataCriacao DATE NOT NULL DEFAULT '01-01-2020',
+      dataInsercao DATETIME NOT NULL DEFAULT GETDATE(),
 
       CONSTRAINT PK_Documento PRIMARY KEY(idDocumento),
       CONSTRAINT FK_Tipificacao FOREIGN KEY(idTipificacao) 
-        REFERENCES sgd.tipificacao(idTipificacao)
+        REFERENCES sgd.tipificacao(idTipificacao),
+      CONSTRAINT FK_EstadoDocumento FOREIGN KEY(idEstado) 
+        REFERENCES sgd.estado(idEstado),
+      CONSTRAINT CHEK_descricao CHECK(descricao <> ''),
+      CONSTRAINT CHEK_dataCriacao CHECK(dataCriacao = '01-01-2020')
     );
 
     CREATE TABLE sgd.arquivoDocumental (
@@ -54,7 +69,7 @@ BEGIN TRY
 
     CREATE TABLE sgd.unidadeOrganica (
       idUO INT,
-      nomeUO VARCHAR(100) NOT NULL,
+      nomeUO VARCHAR(100) NOT NULL UNIQUE,
 
       CONSTRAINT PK_UnidadeOrganica PRIMARY KEY(idUO)
     );
@@ -232,3 +247,26 @@ BEGIN CATCH
     PRINT 'Erro - Tabelas associadas a processos não criadas.'
 END CATCH
 
+---------Inserção de Tipos de Documentos no SGD---------
+
+GO
+BEGIN TRY
+  BEGIN TRANSACTION
+    INSERT INTO sgd.tipificacao
+    VALUES (1, 'Documento de Faturação'),
+           (2, 'Nota de Débito / Crédito'),
+           (3, 'Comprovativo de Pagamento / Recibo'),
+           (4, 'Guia de Transporte / Remessa'),
+           (5, 'Contrato de Trabalho'),
+           (6, 'Nota Informativa'),
+           (7, 'Atestado Médico'),
+           (8, 'Correspondência'),
+           (9, 'Documento de Identificação'),
+           (10, 'Informação de Suporte à Gestão');
+  COMMIT TRANSACTION
+END TRY
+BEGIN CATCH
+  IF @@TRANCOUNT > 0
+    ROLLBACK TRANSACTION
+    PRINT 'Alguma coisa'
+END CATCH
