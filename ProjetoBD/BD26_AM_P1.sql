@@ -1,7 +1,7 @@
-
+/*
 CREATE DATABASE ProjetoBD2026;
 GO
-
+*/
 USE ProjetoBD2026;
 
 ------------------------------------------------------------------------------------
@@ -117,18 +117,19 @@ BEGIN TRY
       idTipificacao INT NOT NULL,
       nomeCampo VARCHAR(100) NOT NULL,
 
-      CONSTRAINT PK_Campo PRIMARY KEY(idCampo),
+      CONSTRAINT PK_CampoTipo PRIMARY KEY(idCampo, idTipificacao),
       CONSTRAINT FK_Tipificacao FOREIGN KEY(idTipificacao)
         REFERENCES sgd.tipificacao(idTipificacao)
     );
     
     CREATE TABLE operacional.preenchimento_documento (
       idCampo INT NOT NULL,
+      idTipificacao INT NOT NULL,
       idDocumento INT NOT NULL,
       valorInserido VARCHAR(100) NOT NULL,
 
-      CONSTRAINT FK_Campo FOREIGN KEY(idCampo)
-        REFERENCES operacional.campoPreenchimento(idCampo),
+      CONSTRAINT FK_CampoTipoDoc FOREIGN KEY(idCampo, idTipificacao)
+        REFERENCES operacional.campoPreenchimento(idCampo, idTipificacao),
       CONSTRAINT FK_Documento FOREIGN KEY(idDocumento)
         REFERENCES sgd.documento(idDocumento)
     );
@@ -303,6 +304,36 @@ BEGIN CATCH
   IF @@TRANCOUNT > 0
     ROLLBACK TRANSACTION
     PRINT 'Erro ao inserir Estados de Documentos'
+END CATCH
+
+------------------------------------------------------------------------------------
+
+GO
+BEGIN TRY
+  BEGIN TRANSACTION
+    INSERT INTO sgd.documento (idDocumento, idTipificacao, idEstado, nomeDocumento, descricao)
+    VALUES
+      (1,  1,  7, 'DOC-2026-001', 'Fatura de fornecimento de material de escritório'),
+      (2,  2,  7, 'DOC-2026-002', 'Nota de crédito referente a devolução parcial'),
+      (3,  3,  7, 'DOC-2026-003', 'Recibo de pagamento de serviços externos'),
+      (11, 1,  7, 'DOC-2026-011', 'Fatura de prestação de serviços informáticos'),
+
+      (4,  4,  4, 'DOC-2026-004', 'Guia de transporte de mercadorias para armazém'),
+      (5,  5,  5, 'DOC-2026-005', 'Contrato de trabalho a termo certo'),
+      (6,  6,  2, 'DOC-2026-006', 'Nota informativa interna sobre horário de expediente'),
+      (7,  7,  1, 'DOC-2026-007', 'Atestado médico de ausência justificada'),
+      (8,  8,  5, 'DOC-2026-008', 'Certidão comercial atualizada da empresa'),
+      (9,  9,  4, 'DOC-2026-009', 'Cópia de documento de identificação para registo'),
+      (10, 10, 2, 'DOC-2026-010', 'Relatório de informação de suporte à gestão mensal'),
+      (12, 8,  3, 'DOC-2026-012', 'Certidão fiscal com validação pendente por bloqueio');
+
+  COMMIT TRANSACTION
+  PRINT 'Tudo bem na inserção dos 12 documentos.'
+END TRY
+BEGIN CATCH
+  IF @@TRANCOUNT > 0
+    ROLLBACK TRANSACTION
+  PRINT 'Erro ao inserir documentos.'
 END CATCH
 
 ------------------------------------------------------------------------------------

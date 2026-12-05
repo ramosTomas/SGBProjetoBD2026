@@ -34,7 +34,8 @@ BEGIN TRY
     DROP TABLE sgd.notificacao;
     DROP TABLE sgd.unidadeOrganica; 
     DROP TABLE sgd.arquivoDocumental;       
-    DROP TABLE sgd.documento;   
+    DROP TABLE sgd.documento;
+    DROP TABLE sgd.estado; 
     DROP TABLE sgd.tipificacao;
 
 END TRY
@@ -51,5 +52,5 @@ SELECT * FROM sys.schemas
 -- Presentes Tabelas
 SELECT * FROM INFORMATION_SCHEMA.TABLES;
 
-
+SELECT * FROM operacional.preenchimento_documento;
 
