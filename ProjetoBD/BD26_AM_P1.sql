@@ -253,14 +253,14 @@ GO
 BEGIN TRY
   BEGIN TRANSACTION
     INSERT INTO sgd.tipificacao
-    VALUES (1, 'Documento de Faturação'),
+    VALUES (1, 'Fatura'),
            (2, 'Nota de Débito / Crédito'),
            (3, 'Comprovativo de Pagamento / Recibo'),
            (4, 'Guia de Transporte / Remessa'),
            (5, 'Contrato de Trabalho'),
            (6, 'Nota Informativa'),
            (7, 'Atestado Médico'),
-           (8, 'Correspondência'),
+           (8, 'Certidão'),
            (9, 'Documento de Identificação'),
            (10, 'Informação de Suporte à Gestão');
   COMMIT TRANSACTION
@@ -344,4 +344,30 @@ BEGIN CATCH
   IF @@TRANCOUNT > 0
     ROLLBACK TRANSACTION
     PRINT 'Erro ao inserir intervenientes'
+END CATCH
+
+---------Inserção de Campos conforme o tipo de Documento no SGD---------
+
+GO
+BEGIN TRY
+  BEGIN TRANSACTION
+    -------Criação de Campos associados so Documento do tipo FATURA-------
+    INSERT INTO operacional.campoPreenchimento
+    VALUES (1, 1, 'Número de Documento'),
+           (2, 1, 'NIPC Vendedor'),
+           (3, 1, 'NIF/NIPC Comprador'),
+           (4, 1, 'Data da Fatura'),
+           (5, 1, 'Valor Total da Fatura')
+
+    -------Criação de Campos associados so Documento do tipo Certidão-------
+    INSERT INTO operacional.campoPreenchimento
+    VALUES (1, 8, 'Número de Documento'),
+           (2, 8, 'Nome da Certidão'),
+           (3, 8, 'Data de Expiração')
+  COMMIT TRANSACTION
+END TRY
+BEGIN CATCH
+  IF @@TRANCOUNT > 0
+    ROLLBACK TRANSACTION
+    PRINT 'Erro ao inserir campos associados a um tipo de documento'
 END CATCH
