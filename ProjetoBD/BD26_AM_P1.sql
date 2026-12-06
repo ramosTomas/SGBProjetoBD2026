@@ -191,12 +191,12 @@ BEGIN TRY
 
     CREATE TABLE processo.UO_encaminhamento (
       idUO INT NOT NULL,
-      idTratamento INT NOT NULL,
+      idRegra INT NOT NULL,
 
       CONSTRAINT FK_UnidadeOrganica FOREIGN KEY(idUO)
         REFERENCES sgd.unidadeOrganica(idUO),
-      CONSTRAINT FK_PadraoTratamentoUo FOREIGN KEY(idTratamento)
-        REFERENCES operacional.padraoTratamento(idTratamento)
+      CONSTRAINT FK_PadraoRegraUO FOREIGN KEY(idRegra)
+        REFERENCES processo.regras_encaminhamento(idRegra)
     );
 
     CREATE TABLE processo.documento_UO (
