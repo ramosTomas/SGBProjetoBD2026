@@ -353,11 +353,28 @@ END CATCH
 
 
 
-
---3.1O - btenha/Liste todos os documentos de uma UO e com os respectivos estados.
+--3.1 - Obtenha/Liste todos os documentos de uma UO e com os respectivos estados.
 SELECT su.nomeUO, sd.nomeDocumento, se.nomeEstado 
     FROM sgd.unidadeOrganica su
     INNER JOIN processo.documento_UO pdu ON pdu.idUO = su.idUO
     LEFT JOIN sgd.documento sd ON sd.idDocumento = pdu.idDocumento
     INNER JOIN sgd.estado se ON se.idEstado = sd.idEstado
     ORDER BY su.idUO;
+
+--3.2
+
+--3.3 - Obtenha/Liste o “workflow” completo de um qualquer documento.
+SELECT sd.idDocumento, sd.nomeDocumento, se.nomeEstado
+    FROM sgd.documento sd
+    LEFT JOIN sgd.estado se ON se.idEstado = sd.idEstado
+    ORDER BY sd.idDocumento;
+
+--3.4
+
+--3.5
+
+--3.6 Obtenha/Liste todas as notificações associadas a um documento.
+SELECT sd.nomeDocumento, sn.conteudoNotificacao
+    FROM sgd.documento sd 
+    LEFT JOIN sgd.notificacao sn ON sn.idDocumento = sd.idDocumento
+    ORDER BY sd.idDocumento;
