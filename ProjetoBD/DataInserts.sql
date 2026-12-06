@@ -362,24 +362,46 @@ SELECT su.nomeUO, sd.nomeDocumento, se.nomeEstado
     ORDER BY su.idUO;
 
 --3.2 - Obtenha/Liste todos os documentos num determinado estado e respetiva UO.
-SELECT sd.nomeDocumento, se.nomeEstado, su.nomeUO
-    FROM sgd.Documento sd
-    INNER JOIN sgd.estado se ON sd.idEstado = se.idEstado
-    INNER JOIN processo.documento_UO pdu ON sd.idDocumento = pdu.idDocumento
-    INNER JOIN sgd.unidadeOrganica su ON pdu.idUO = su.idUO
-    ORDER BY se.idEstado
+GO
+CREATE FUNCTION listaDocsPorEstado(@nomeEstado VARCHAR(100))
+RETURNS TABLE
+AS
+RETURN (
+    SELECT sd.nomeDocumento, se.nomeEstado, su.nomeUO
+      FROM sgd.Documento sd
+      INNER JOIN sgd.estado se ON sd.idEstado = se.idEstado
+      INNER JOIN processo.documento_UO pdu ON sd.idDocumento = pdu.idDocumento
+      INNER JOIN sgd.unidadeOrganica su ON pdu.idUO = su.idUO
+      WHERE se.nomeEstado = @nomeEstado
+);
+
+GO
+SELECT * FROM listaDocsPorEstado('Arquivado')
 
 --3.3 - Obtenha/Liste o “workflow” completo de um qualquer documento.
+GO
 SELECT sd.idDocumento, sd.nomeDocumento, se.nomeEstado
     FROM sgd.documento sd
     LEFT JOIN sgd.estado se ON se.idEstado = sd.idEstado
     ORDER BY sd.idDocumento;
+--3.4 - Obtenha/Liste todos os documentos entrados num determinado dia.
+GO
+CREATE FUNCTION listaDocsPorDia(@diaEntrada INT)
+RETURNS TABLE
+AS
+RETURN (
+    SELECT nomeDocumento
+    FROM sgd.documento
+    WHERE DAY(dataInsercao) = @diaEntrada 
+);
 
---3.4
+GO
+SELECT * FROM listaDocsPorDia(06)
 
 --3.5
 
 --3.6 Obtenha/Liste todas as notificações associadas a um documento.
+GO
 SELECT sd.nomeDocumento, sn.conteudoNotificacao
     FROM sgd.documento sd 
     LEFT JOIN sgd.notificacao sn ON sn.idDocumento = sd.idDocumento
