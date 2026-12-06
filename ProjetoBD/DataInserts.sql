@@ -350,9 +350,6 @@ END CATCH
 
 ---------Inserção de interveniente_documento---------
 
-
-
-
 --3.1 - Obtenha/Liste todos os documentos de uma UO e com os respectivos estados.
 SELECT su.nomeUO, sd.nomeDocumento, se.nomeEstado 
     FROM sgd.unidadeOrganica su

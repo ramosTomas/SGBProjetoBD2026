@@ -240,6 +240,13 @@ BEGIN TRY
         REFERENCES sgd.interveniente(idInterveniente)
     );
 
+    CREATE TABLE processo.notificacao_documento (
+      idDocumento INT NOT NULL,
+      mudancaEstado VARCHAR(100) NOT NULL,
+      CONSTRAINT FK_NotificacaoDocumento FOREIGN KEY(idNotificacao)
+        REFERENCES sgd.notificacao(idNotificacao),
+    );
+
     CREATE TABLE processo.interveniente_documento (
       idInterveniente INT NOT NULL,
       idDocumento INT NOT NULL,
