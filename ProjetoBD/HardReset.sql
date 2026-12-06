@@ -12,6 +12,7 @@ BEGIN TRY
     DROP TABLE processo.tratamento_encaminhamento;
     DROP TABLE processo.regras_encaminhamento;
     
+    PRINT 'Tudo apagado nos processos.'
 END TRY
 BEGIN CATCH
     PRINT 'Erro - Tabelas associadas a processos não apagadas.'
@@ -23,6 +24,7 @@ BEGIN TRY
     DROP TABLE operacional.tipificacao_tratamento;
     DROP TABLE operacional.padraoTratamento;
     
+    PRINT 'Tudo apagado nas operações.'
 END TRY
 BEGIN CATCH
     PRINT 'Erro - Tabelas associadas a operações não apagadas.'
@@ -38,6 +40,7 @@ BEGIN TRY
     DROP TABLE sgd.estado; 
     DROP TABLE sgd.tipificacao;
 
+    PRINT 'Tudo apagado no SGD'
 END TRY
 BEGIN CATCH
     PRINT 'Erro - Tabelas associadas ao SGD não apagadas.'
@@ -51,6 +54,4 @@ SELECT * FROM sys.schemas
 */
 -- Presentes Tabelas
 SELECT * FROM INFORMATION_SCHEMA.TABLES;
-
-SELECT * FROM operacional.preenchimento_documento;
 
