@@ -4,7 +4,7 @@ GO
 
 ---------Inserção de Tipos de Documentos no SGD---------
 
-Go
+GO
 BEGIN TRY
   BEGIN TRANSACTION
     INSERT INTO sgd.tipificacao
@@ -361,7 +361,13 @@ SELECT su.nomeUO, sd.nomeDocumento, se.nomeEstado
     INNER JOIN sgd.estado se ON se.idEstado = sd.idEstado
     ORDER BY su.idUO;
 
---3.2
+--3.2 - Obtenha/Liste todos os documentos num determinado estado e respetiva UO.
+SELECT sd.nomeDocumento, se.nomeEstado, su.nomeUO
+    FROM sgd.Documento sd
+    INNER JOIN sgd.estado se ON sd.idEstado = se.idEstado
+    INNER JOIN processo.documento_UO pdu ON sd.idDocumento = pdu.idDocumento
+    INNER JOIN sgd.unidadeOrganica su ON pdu.idUO = su.idUO
+    ORDER BY se.idEstado
 
 --3.3 - Obtenha/Liste o “workflow” completo de um qualquer documento.
 SELECT sd.idDocumento, sd.nomeDocumento, se.nomeEstado
