@@ -1,5 +1,5 @@
 USE ProjetoBD2026;
-
+GO
 -- DROPS
 ---------Tabelas associadas a processos---------
 BEGIN TRY

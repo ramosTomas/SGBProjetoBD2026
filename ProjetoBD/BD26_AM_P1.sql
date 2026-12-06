@@ -1,9 +1,9 @@
-
+/*
 CREATE DATABASE ProjetoBD2026;
 GO
-
+*/
 USE ProjetoBD2026;
-
+ 
 ------------------------------------------------------------------------------------
 
 ---------Schemas---------
@@ -84,6 +84,7 @@ BEGIN TRY
     CREATE TABLE sgd.notificacao (
       idNotificacao INT,
       idDocumento INT,
+      mudancaDeEstado BIT NOT NULL DEFAULT 0,
       conteudoNotificacao VARCHAR(100) NOT NULL,
 
       CONSTRAINT PK_Notificacao PRIMARY KEY(idNotificacao),
@@ -238,13 +239,6 @@ BEGIN TRY
         REFERENCES sgd.notificacao(idNotificacao),
       CONSTRAINT FK_IntervenienteNotificacao FOREIGN KEY(idInterveniente)
         REFERENCES sgd.interveniente(idInterveniente)
-    );
-
-    CREATE TABLE processo.notificacao_documento (
-      idDocumento INT NOT NULL,
-      mudancaEstado VARCHAR(100) NOT NULL,
-      CONSTRAINT FK_NotificacaoDocumento FOREIGN KEY(idNotificacao)
-        REFERENCES sgd.notificacao(idNotificacao),
     );
 
     CREATE TABLE processo.interveniente_documento (

@@ -142,11 +142,11 @@ BEGIN TRY
   BEGIN TRANSACTION
     INSERT INTO sgd.notificacao
     VALUES
-      (1, 1,  'Fatura DOC-2026-001 enviada para validação da UO e conhecimento da Tesouraria/Contabilidade.'),
-      (2, 4,  'Guia DOC-2026-004 encaminhada para aprovação da UO dentro do prazo definido.'),
-      (3, 8,  'Certidão DOC-2026-008 validada; emitida indicação para prosseguimento do processo.'),
-      (4, 11, 'Fatura DOC-2026-011 arquivada após conclusão do workflow e registo no arquivo físico.'),
-      (5, 12, 'Alerta de falha/escalamento: validação pendente em DOC-2026-012 reencaminhada a superior.');
+      (1, 1, 0,  'Fatura DOC-2026-001 enviada para validação da UO e conhecimento da Tesouraria/Contabilidade.'),
+      (2, 4, 0,  'Guia DOC-2026-004 encaminhada para aprovação da UO dentro do prazo definido.'),
+      (3, 8, 1,  'Certidão DOC-2026-008 validada; emitida indicação para prosseguimento do processo.'),
+      (4, 11, 1, 'Fatura DOC-2026-011 arquivada após conclusão do workflow e registo no arquivo físico.'),
+      (5, 12, 0, 'Alerta de falha/escalamento: validação pendente em DOC-2026-012 reencaminhada a superior.');
 
   COMMIT TRANSACTION
   PRINT 'Tudo bem na inserção das Notificações.'
@@ -265,13 +265,9 @@ END CATCH
 
 ---------Inserção de padrões de tratamento---------
 
--- TODO
-
 ------------------------------------------------------------------------------------
 
 ---------Inserção de tipificacao tratamento---------
-
--- TODO
 
 ------------------------------------------------------------------------------------
 
@@ -381,6 +377,7 @@ SELECT sd.idDocumento, sd.nomeDocumento, se.nomeEstado
     FROM sgd.documento sd
     LEFT JOIN sgd.estado se ON se.idEstado = sd.idEstado
     ORDER BY sd.idDocumento;
+
 --3.4 - Obtenha/Liste todos os documentos entrados num determinado dia.
 GO
 CREATE FUNCTION listaDocsPorDia(@diaEntrada INT)
@@ -395,11 +392,32 @@ RETURN (
 GO
 SELECT * FROM listaDocsPorDia(06)
 
---3.5
+--3.5 - Obtenha/Liste todos os documentos entrados num determinado dia com o seu estado atual e a sua UO.
+GO
+CREATE FUNCTION listaDocsPorDiaComEstadoEUO(@diaEntrada INT)
+RETURNS TABLE
+AS
+RETURN (
+  SELECT sd.nomeDocumento, se.nomeEstado, su.nomeUO
+  FROM sgd.documento sd
+  INNER JOIN sgd.estado se ON se.idEstado = sd.idEstado
+  LEFT JOIN processo.documento_UO pd ON pd.idDocumento = sd.idDocumento
+  INNER JOIN sgd.unidadeOrganica su ON su.idUO = pd.idUO
+  WHERE DAY(sd.dataInsercao) = @diaEntrada
+);
 
---3.6 Obtenha/Liste todas as notificações associadas a um documento.
+GO
+SELECT * FROM listaDocsPorDiaComEstadoEUO(06)
+
+--3.6 - Obtenha/Liste todas as notificações associadas a um documento.
 GO
 SELECT sd.nomeDocumento, sn.conteudoNotificacao
     FROM sgd.documento sd 
     LEFT JOIN sgd.notificacao sn ON sn.idDocumento = sd.idDocumento
     ORDER BY sd.idDocumento;
+
+-- 3.7 - Obtenha/Liste todas as notificações associada a uma acção (mudança de estado).
+
+GO 
+SELECT sn.conteudoNotificacao FROM sgd.notificacao sn
+  WHERE sn.mudancaDeEstado = 1;
