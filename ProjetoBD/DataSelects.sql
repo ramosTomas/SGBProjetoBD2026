@@ -77,3 +77,12 @@ SELECT sd.nomeDocumento, sn.conteudoNotificacao
 GO 
 SELECT sn.conteudoNotificacao FROM sgd.notificacao sn
   WHERE sn.mudancaDeEstado = 1;
+
+------------------------------------------------------------------------------------
+
+-- Triggers 3.1 
+SELECT * FROM sgd.documento
+    WHERE hiden = 0;
+
+SELECT * FROM sgd.documento
+    WHERE hiden = 1;

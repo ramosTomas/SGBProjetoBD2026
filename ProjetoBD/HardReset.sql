@@ -1,6 +1,6 @@
 USE ProjetoBD2026;
 GO
--- DROPS
+
 ---------Tabelas associadas a processos---------
 BEGIN TRY
     DROP TABLE processo.interveniente_documento;
@@ -46,6 +46,19 @@ BEGIN CATCH
     PRINT 'Erro - Tabelas associadas ao SGD não apagadas.'
 END CATCH
 
+---------Tabelas associadas as views---------
+GO
+BEGIN TRY
+    DROP VIEW sgd.viewDocumentosArquivados;
+    DROP VIEW sgd.viewDocumentosUltimos30Dias;
+    DROP VIEW sgd.viewDocumentosCertidãoNascimento; 
+    DROP VIEW sgd.viewDocumentoDepartFinanceiro;       
+
+    PRINT 'Tudo apagado nas views'
+END TRY
+BEGIN CATCH
+    PRINT 'Erro - Tabelas associadas as views não apagadas.'
+END CATCH
 
 -- Presentes Schemas
 /*

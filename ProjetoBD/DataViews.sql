@@ -14,12 +14,12 @@ BEGIN TRY
             WHERE idEstado = 7
         ')
     COMMIT TRANSACTION
-    PRINT 'Tudo bem na criação da View.'
+    PRINT 'Tudo bem na criação da View 1.'
 END TRY
 BEGIN CATCH
     IF @@TRANCOUNT > 0
     ROLLBACK TRANSACTION
-    PRINT 'Erro durante a criação da View.'
+    PRINT 'Erro durante a criação da View 1.'
 END CATCH
 
 GO
@@ -38,12 +38,12 @@ BEGIN TRY
             WHERE DATEDIFF(DAY, dataInsercao, GETDATE()) < 30 
         ')
     COMMIT TRANSACTION
-    PRINT 'Tudo bem na criação da View.'
+    PRINT 'Tudo bem na criação da View 2.'
 END TRY
 BEGIN CATCH
     IF @@TRANCOUNT > 0
     ROLLBACK TRANSACTION
-    PRINT 'Erro durante a criação da View.'
+    PRINT 'Erro durante a criação da View 2.'
 END CATCH
 
 GO
@@ -62,12 +62,12 @@ BEGIN TRY
             WHERE idTipificacao = 11
         ')
     COMMIT TRANSACTION
-    PRINT 'Tudo bem na criação da View.'
+    PRINT 'Tudo bem na criação da View 3.'
 END TRY
 BEGIN CATCH
     IF @@TRANCOUNT > 0
     ROLLBACK TRANSACTION
-    PRINT 'Erro durante a criação da View.'
+    PRINT 'Erro durante a criação da View 3.'
 END CATCH
 
 GO
@@ -89,12 +89,12 @@ BEGIN TRY
             WHERE uo.idUO = 2
         ')
     COMMIT TRANSACTION
-    PRINT 'Tudo bem na criação da View.'
+    PRINT 'Tudo bem na criação da View 4.'
 END TRY
 BEGIN CATCH
     IF @@TRANCOUNT > 0
     ROLLBACK TRANSACTION
-    PRINT 'Erro durante a criação da View.'
+    PRINT 'Erro durante a criação da View 4.'
 END CATCH
 
 GO
