@@ -47,4 +47,3 @@ END TRY
 BEGIN CATCH
     PRINT 'Erro - Dados associados ao SGD não apagadas.'
 END CATCH
-

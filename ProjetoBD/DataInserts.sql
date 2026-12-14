@@ -75,6 +75,10 @@ BEGIN TRY
       (12, 8,  3, 'DOC-12', 'Certidão fiscal com validação pendente por bloqueio'),
       (13, 11, 3, 'DOC-13', 'Certidão de Nascimento de Michael Scott');
 
+    UPDATE sgd.documento
+      SET confidencial = 1
+      WHERE idDocumento IN (1,2,3);
+
   COMMIT TRANSACTION
   PRINT 'Tudo bem na inserção dos documentos.'
 END TRY

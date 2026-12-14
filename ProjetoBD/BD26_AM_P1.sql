@@ -78,6 +78,7 @@ BEGIN TRY
       descricao VARCHAR(100) NOT NULL,
       dataCriacao DATE NOT NULL DEFAULT '01-01-2020',
       dataInsercao DATETIME NOT NULL DEFAULT GETDATE(),
+      confidencial BIT NOT NULL DEFAULT 0,
       hiden BIT NOT NULL DEFAULT 0,
 
       CONSTRAINT PK_Documento PRIMARY KEY(idDocumento),
