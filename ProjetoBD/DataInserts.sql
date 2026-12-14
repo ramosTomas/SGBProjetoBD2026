@@ -17,7 +17,8 @@ BEGIN TRY
            (7, 'Atestado Médico'),
            (8, 'Certidão'),
            (9, 'Documento de Identificação'),
-           (10, 'Informação de Suporte à Gestão');
+           (10, 'Informação de Suporte à Gestão'),
+           (11, 'Certidão de Nascimento');
   COMMIT TRANSACTION
   PRINT 'Tudo bem na inserção dos tipos.'
 END TRY
@@ -71,7 +72,8 @@ BEGIN TRY
       (8,  8,  5, 'DOC-08', 'Certidão comercial atualizada da empresa'),
       (9,  9,  4, 'DOC-09', 'Cópia de documento de identificação para registo'),
       (10, 10, 2, 'DOC-10', 'Relatório de informação de suporte à gestão mensal'),
-      (12, 8,  3, 'DOC-12', 'Certidão fiscal com validação pendente por bloqueio');
+      (12, 8,  3, 'DOC-12', 'Certidão fiscal com validação pendente por bloqueio'),
+      (13, 11, 3, 'DOC-13', 'Certidão de Nascimento de Michael Scott');
 
   COMMIT TRANSACTION
   PRINT 'Tudo bem na inserção dos documentos.'
