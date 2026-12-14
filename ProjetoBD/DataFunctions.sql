@@ -3,17 +3,43 @@ GO
 ------------------------------------------------------------------------------------
 
 ---------Função que devolve o histórico de um documento pela sua chave---------
-/*
+
 GO
 CREATE FUNCTION listaDocumentosPorChave(@chave INT)
 RETURNS TABLE
 AS
 RETURN (
-    
+    SELECT d.idDocumento, d.nomeDocumento, n.conteudoNotificacao
+    FROM sgd.documento d
+    INNER JOIN sgd.notificacao n ON d.idDocumento = n.idDocumento
+    WHERE d.idDocumento = @chave
 );
-*/
+
+GO
+SELECT * FROM listaDocumentosPorChave(1)
 
 ---------Função que devolve o último estado de um documento identificado pela Sua Chave---------
+
+GO
+CREATE FUNCTION sgd.listaUltimoEstadoDocumento(@chave INT)
+RETURNS VARCHAR(500)
+AS
+BEGIN 
+    DECLARE @ultimaNotificacao VARCHAR(500)
+    SELECT TOP 1
+        @ultimaNotificacao = conteudoNotificacao
+    FROM sgd.notificacao
+    WHERE idDocumento = @chave AND mudancaDeEstado = 1
+    ORDER BY idNotificacao DESC
+
+    RETURN @ultimaNotificacao
+END;
+
+GO
+DROP FUNCTION sgd.listaUltimoEstadoDocumento
+
+GO
+SELECT sgd.listaUltimoEstadoDocumento(1) AS Nome
 
 ---------Função que devolve a contagem do número total de documentos em cada Estado---------
 GO
