@@ -35,11 +35,8 @@ BEGIN
 
     RETURN @ultimoEstado
 END;
-
 GO
-DROP FUNCTION sgd.listaUltimoEstadoDocumento
 
-GO
 SELECT sgd.listaUltimoEstadoDocumento(1) AS UltimoEstado
 
 ---------Função que devolve a contagem do número total de documentos em cada Estado---------
@@ -57,7 +54,7 @@ RETURN (
 GO
 
 SELECT * FROM sgd.FN_ContarDocumentosPorEstado ()
-    ORDER BY [idEstado];
+    ORDER BY idEstado;
 
 ---------Procedimento que apresenta a lista de todos os documentos que são Confidenciais---------
 GO

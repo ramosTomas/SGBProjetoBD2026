@@ -16,3 +16,29 @@ BEGIN
 END;
 
 -- Ver DataSelects
+
+
+------------------------------------------------------------------------------------
+GO
+CREATE OR ALTER TRIGGER sgd.TR_Documento_InsertNotificacao
+ON sgd.documento
+AFTER INSERT
+AS
+BEGIN
+    INSERT INTO sgd.notificacao ( idDocumento, idEstado, conteudoNotificacao, mudancaDeEstado )
+    SELECT 
+        ins.idDocumento, 
+        ins.idEstado ,
+        CONCAT(
+            'Documento "',
+            ins.nomeDocumento,
+            '" inserido com o estado "',
+            COALESCE(se.nomeEstado, 'Desconhecido'),
+            '".' ),
+        1
+    
+    FROM inserted AS ins
+    LEFT JOIN sgd.estado AS se
+        ON se.idEstado = ins.idEstado;
+END;
+GO

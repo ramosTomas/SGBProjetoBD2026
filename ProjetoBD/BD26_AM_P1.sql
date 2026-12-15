@@ -1,4 +1,3 @@
-
 IF DB_ID('ProjetoBD2026') IS NULL
 BEGIN
     CREATE DATABASE [ProjetoBD2026];
@@ -147,7 +146,7 @@ BEGIN TRY
   BEGIN TRANSACTION
 
     CREATE TABLE sgd.notificacao (
-      idNotificacao INT,
+      idNotificacao INT IDENTITY(1,1),
       idDocumento INT,
       idEstado INT NULL,
       mudancaDeEstado BIT NOT NULL DEFAULT 0,

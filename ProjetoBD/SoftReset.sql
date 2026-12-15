@@ -34,6 +34,8 @@ END CATCH
 ---------Tabelas associadas ao SGD---------
 GO
 BEGIN TRY
+    DROP TRIGGER sgd.softDelete;
+
     DELETE FROM sgd.interveniente;
     DELETE FROM sgd.notificacao;
     DELETE FROM sgd.unidadeOrganica; 
