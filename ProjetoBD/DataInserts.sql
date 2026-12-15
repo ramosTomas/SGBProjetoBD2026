@@ -148,16 +148,15 @@ BEGIN TRY
   BEGIN TRANSACTION
     INSERT INTO sgd.notificacao
     VALUES
-      (1, 1, 0,  'Fatura DOC-2026-001 enviada para validação da UO e conhecimento da Tesouraria/Contabilidade.'),
-      (2,  1, 1, 'Fatura DOC-2026-001 criada em rascunho e submetida para conferência inicial.'),
-      (3,  1, 1, 'Fatura DOC-2026-001 enviada para validação da UO e conhecimento da Tesouraria/Contabilidade.'),
-      (4,  1, 1, 'Fatura DOC-2026-001 aprovada pela Chefe de Contabilidade (Angela Martin).'),
-      (5,  1, 0, 'Fatura DOC-2026-001 arquivada após conclusão do workflow e registo no arquivo físico.'),
-      (6, 4, 0,  'Guia DOC-2026-004 encaminhada para aprovação da UO dentro do prazo definido.'),
-      (7, 8, 1,  'Certidão DOC-2026-008 validada; emitida indicação para prosseguimento do processo.'),
-      (8, 11, 1, 'Fatura DOC-2026-011 arquivada após conclusão do workflow e registo no arquivo físico.'),
-      (9, 12, 0, 'Alerta de falha/escalamento: validação pendente em DOC-2026-012 reencaminhada a superior.');
-
+      (1, 1, NULL, 0, 'Fatura DOC-2026-001 enviada para validação da UO e conhecimento da Tesouraria/Contabilidade.'),
+      (2, 1, 1, 1, 'Fatura DOC-2026-001 criada em rascunho e submetida para conferência inicial.'),
+      (3, 1, 2, 1, 'Fatura DOC-2026-001 enviada para validação da UO e conhecimento da Tesouraria/Contabilidade.'),
+      (4, 1, 5, 1, 'Fatura DOC-2026-001 aprovada pela Chefe de Contabilidade (Angela Martin).'),
+      (5, 1, 7, 1, 'Fatura DOC-2026-001 arquivada após conclusão do workflow e registo no arquivo físico.'),
+      (6, 4, NULL, 0, 'Guia DOC-2026-004 encaminhada para aprovação da UO dentro do prazo definido.'),
+      (7, 8, 5, 1, 'Certidão DOC-2026-008 validada; emitida indicação para prosseguimento do processo.'),
+      (8, 11, 7, 1, 'Fatura DOC-2026-011 arquivada após conclusão do workflow e registo no arquivo físico.'),
+      (9, 12, NULL, 0, 'Alerta de falha/escalamento: validação pendente em DOC-2026-012 reencaminhada a superior.');
   COMMIT TRANSACTION
   PRINT 'Tudo bem na inserção das Notificações.'
 END TRY

@@ -25,21 +25,22 @@ CREATE FUNCTION sgd.listaUltimoEstadoDocumento(@chave INT)
 RETURNS VARCHAR(500)
 AS
 BEGIN 
-    DECLARE @ultimaNotificacao VARCHAR(500)
+    DECLARE @ultimoEstado VARCHAR(500)
     SELECT TOP 1
-        @ultimaNotificacao = conteudoNotificacao
-    FROM sgd.notificacao
-    WHERE idDocumento = @chave AND mudancaDeEstado = 1
-    ORDER BY idNotificacao DESC
+        @ultimoEstado = e.nomeEstado
+    FROM sgd.notificacao n
+    INNER JOIN sgd.estado e ON n.idEstado = e.idEstado
+    WHERE n.idDocumento = @chave AND n.mudancaDeEstado = 1
+    ORDER BY n.idNotificacao DESC
 
-    RETURN @ultimaNotificacao
+    RETURN @ultimoEstado
 END;
 
 GO
 DROP FUNCTION sgd.listaUltimoEstadoDocumento
 
 GO
-SELECT sgd.listaUltimoEstadoDocumento(1) AS Nome
+SELECT sgd.listaUltimoEstadoDocumento(1) AS UltimoEstado
 
 ---------Função que devolve a contagem do número total de documentos em cada Estado---------
 GO
@@ -83,3 +84,16 @@ BEGIN
 END;
 
 EXEC sgd.PRO_ListarDocumentosJuridicos;
+
+---------2.6---------
+
+GO
+CREATE OR ALTER PROCEDURE sgd.numeroAcoesDocumento @chave INT
+AS
+BEGIN
+    SELECT COUNT(*) AS NumeroAcoes
+    FROM sgd.notificacao
+    WHERE idDocumento = @chave
+END;
+
+EXEC sgd.numeroAcoesDocumento @chave = 1

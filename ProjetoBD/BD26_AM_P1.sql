@@ -149,12 +149,15 @@ BEGIN TRY
     CREATE TABLE sgd.notificacao (
       idNotificacao INT,
       idDocumento INT,
+      idEstado INT NULL,
       mudancaDeEstado BIT NOT NULL DEFAULT 0,
       conteudoNotificacao VARCHAR(100) NOT NULL,
 
       CONSTRAINT PK_Notificacao PRIMARY KEY(idNotificacao),
       CONSTRAINT FK_DocumentoNotificacao FOREIGN KEY(idDocumento)
-        REFERENCES sgd.documento(idDocumento)
+        REFERENCES sgd.documento(idDocumento),
+      CONSTRAINT FK_EstadoNotificacao FOREIGN KEY (idEstado)
+        REFERENCES sgd.estado(idEstado)
     );
 
   COMMIT TRANSACTION
